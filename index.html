@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A synthetic purchase intake demo with field checks and an evolving product guide.">
+  <title>Purchase Intake | Portfolio Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Purchase Intake</span>
+      <span class="environment"><span aria-hidden="true"></span> Synthetic demo</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">From draft to product guide</h1>
+      <p>Review a purchase request, add any missing specifications, and see how a completed filing updates the guide.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="draft-title">
+        <div class="panel-heading">
+          <h2 id="draft-title">Purchase draft</h2>
+          <button type="button" class="button button-quiet" id="new-draft" disabled>New draft</button>
+        </div>
+
+        <form id="draft-form" class="draft-form" novalidate>
+          <div class="field">
+            <label for="product">Catalogue item</label>
+            <select id="product" name="product" disabled>
+              <option value="">Loading items…</option>
+            </select>
+          </div>
+          <div class="fields">
+            <div class="field" id="brand-field">
+              <label for="brand">Brand <span class="field-tag" id="brand-tag">Optional</span></label>
+              <input id="brand" name="brand" maxlength="80" placeholder="e.g. Northline" disabled autocomplete="off">
+            </div>
+            <div class="field" id="interface-field">
+              <label for="interface">Interface <span class="field-tag" id="interface-tag">Required</span></label>
+              <input id="interface" name="interface" maxlength="80" placeholder="e.g. USB-C" disabled autocomplete="off">
+            </div>
+            <div class="field" id="size-field" hidden>
+              <label for="size">Size <span class="field-tag" id="size-tag">Required</span></label>
+              <input id="size" name="size" maxlength="80" placeholder="e.g. M" disabled autocomplete="off">
+            </div>
+          </div>
+
+          <div id="review-summary" class="review-summary" hidden>
+            <p id="review-status" role="status" aria-live="polite"></p>
+            <ul id="questions" aria-label="Missing specifications" hidden></ul>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="button button-primary" id="review" disabled>Review draft</button>
+            <button type="button" class="button button-outline" id="file" disabled>File demo request</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel guide-panel" aria-labelledby="guide-title">
+        <div class="panel-heading">
+          <h2 id="guide-title">Product guide</h2>
+          <span class="file-label">guide.json</span>
+        </div>
+        <p id="guide-summary" class="guide-summary" role="status" aria-live="polite">Loading the catalogue guide…</p>
+
+        <div class="snapshot">
+          <div class="snapshot-heading">
+            <h3>Before filing</h3>
+            <span id="before-badge"></span>
+          </div>
+          <pre id="guide-before" aria-label="JSON before filing" tabindex="0"><code>null</code></pre>
+        </div>
+
+        <div class="snapshot snapshot-after">
+          <div class="snapshot-heading">
+            <h3>After filing</h3>
+            <span id="after-badge"></span>
+          </div>
+          <p id="guide-placeholder" class="placeholder">File the reviewed draft to see the updated JSON.</p>
+          <pre id="guide-after" aria-label="JSON after filing" tabindex="0" hidden><code></code></pre>
+        </div>
+
+        <p class="guide-note">The guide counts specifications across filed requests. Submitted values stay out of the JSON.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">Local demo with fictional catalogue data</footer>
+</body>
+</html>

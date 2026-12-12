@@ -1,0 +1,9 @@
+.demo-data/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
